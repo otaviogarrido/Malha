@@ -1049,8 +1049,8 @@
 
 .unifi-ap-stage {
   position: relative;
-  width: 250px;
-  height: 180px;
+  width: 215px;
+  height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1059,11 +1059,11 @@
 /* --- Typewriter Effect Terminal (Console Unifi Network) --- */
 .unifi-typewriter-container {
   width: 100%;
-  max-width: 340px;
+  max-width: 380px;
   min-height: 250px;
   margin: 0 auto;
   font-family: var(--fonte-codigo, 'Roboto Mono', 'Courier New', monospace);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   line-height: 1.85;
   color: #f8fafc !important;
   text-align: left;
@@ -1140,12 +1140,12 @@
 /* Destaques de Status no Typewriter */
 .typewriter-line .tw-dots {
   color: #64748b !important;
-  margin: 0 4px;
+  margin: 0 3px;
 }
 
 .typewriter-line .tw-status {
   font-weight: 700;
-  margin: 0 4px;
+  margin: 0 3px;
 }
 
 .typewriter-line .tw-status.ok {
@@ -1164,7 +1164,7 @@
 .tw-morph-btn {
   margin-top: 14px;
   width: 100%;
-  max-width: 320px;
+  max-width: 100%;
   height: 6px;
   background-color: rgba(16, 185, 129, 0.16);
   border-radius: 99px;
@@ -1250,8 +1250,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 170px;
-  height: 170px;
+  width: 145px;
+  height: 145px;
   border-radius: 50%;
   border: 2px solid rgba(56, 189, 248, 0.4);
   pointer-events: none;
@@ -1294,8 +1294,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 160px;
-  height: 160px;
+  width: 136px;
+  height: 136px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(29, 104, 255, 0.15) 45%, transparent 70%);
@@ -1314,11 +1314,11 @@
   }
 }
 
-/* Imagem do Roteador Flutuante com Sombra Realista */
+/* Imagem do Roteador Flutuante com Sombra Realista (Reduzido em 15% para proporção harmônica) */
 .unifi-ap-device {
   position: relative;
   z-index: 2;
-  width: 175px;
+  width: 149px;
   max-width: 100%;
   height: auto;
   display: block;
@@ -1412,10 +1412,10 @@
   }
 
   .unifi-typewriter-container {
-    max-width: 350px;
+    max-width: 360px;
     width: 100%;
     margin: 0 auto;
-    font-size: clamp(0.68rem, 3.2vw, 0.76rem);
+    font-size: clamp(0.68rem, 3.2vw, 0.75rem);
     padding: 14px 14px !important;
   }
 
@@ -1429,11 +1429,11 @@
 
 @media (max-width: 576px) {
   .unifi-ap-stage {
-    width: 210px;
-    height: 190px;
+    width: 185px;
+    height: 165px;
   }
   .unifi-ap-device {
-    width: 140px;
+    width: 119px;
   }
   .wifi-float-badge.badge-speed {
     left: -8px;
@@ -4199,41 +4199,6 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.selo-contador-visitas {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 5px 14px;
-  border-radius: 20px;
-  letter-spacing: 0.01em;
-  user-select: none;
-}
-
-.selo-contador-visitas .ponto-ativo {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 8px #10b981;
-  animation: pulsoVerde 2s infinite ease-in-out;
-}
-
-@keyframes pulsoVerde {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
-}
-
-.selo-contador-visitas .contador-visitas-numero {
-  color: #ffffff;
-  font-family: var(--fonte-codigo, monospace);
-  font-weight: 700;
-  letter-spacing: 0.03em;
 }
 
 #formulario-contato {
