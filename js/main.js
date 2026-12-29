@@ -85,105 +85,105 @@ document.addEventListener('DOMContentLoaded', () => {
       peso: 10,
       titulo: '⚡ Planos e Preços',
       resposta: 'O Guest Portal custa a partir de R$ 197/mês por CNPJ no plano On-Premise, ou R$ 549/mês por CNPJ no plano Cloud. A instalação é R$ 1.549, paga uma única vez. Os demais serviços são sob consulta.',
-      url: 'planos.html'
+      url: '/planos'
     },
     {
       termos: ['privacidade', 'lgpd', 'dados pessoais'],
       peso: 5,
       titulo: '🔒 Privacidade e LGPD',
       resposta: 'Veja quais dados este site coleta, para que eles são usados e como pedir a exclusão.',
-      url: 'privacidade.html'
+      url: '/privacidade'
     },
     {
       termos: ['posto', 'postos', 'gasolina', 'combustivel', 'combustiveis', 'conveniencia', 'frota', 'frotas'],
       peso: 3,
       titulo: '⛽ Postos de Combustível',
       resposta: 'Temos experiência no segmento de postos. O Guest Portal usa o Wi-Fi do posto para captar clientes e identificar empresas com frota pelo CNPJ.',
-      url: 'produtos.html'
+      url: '/produtos'
     },
     {
       termos: ['backup', 'backups', 'recuperacao', 'desastre', 'restaurar', 'restauracao', 'contingencia'],
       peso: 3,
       titulo: '💾 Backup e Recuperação',
       resposta: 'Criamos planos de contingência com backups automáticos e testes periódicos de restauração.',
-      url: 'servicos.html'
+      url: '/servicos'
     },
     {
       termos: ['chatbot', 'chatbots', 'bot', 'robo', 'ia', 'inteligencia artificial', 'agente', 'agentes', 'atendimento automatico'],
       peso: 2,
       titulo: '🤖 Chatbots e Agentes de IA',
       resposta: 'Criamos assistentes que atendem 24 horas por dia, tiram dúvidas, qualificam o contato e passam para um vendedor na hora certa.',
-      url: 'servicos.html'
+      url: '/servicos'
     },
     {
       termos: ['zammad', 'helpdesk', 'chamado', 'chamados', 'ticket', 'tickets', 'atendimento', 'suporte', 'central'],
       peso: 1,
       titulo: '💬 Central de Atendimento',
       resposta: 'Reunimos os atendimentos da sua equipe em uma única plataforma integrada ao WhatsApp, organizada por departamento.',
-      url: 'servicos.html'
+      url: '/servicos'
     },
     {
       termos: ['site', 'sites', 'landing page', 'landing pages', 'pagina', 'automacao', 'automacoes', 'automatizar', 'n8n', 'integracao', 'integracoes', 'planilha', 'planilhas'],
       peso: 2,
       titulo: '🌐 Sites e Automações',
       resposta: 'Criamos sites e landing pages rápidos e conectamos seus sistemas para eliminar trabalho manual.',
-      url: 'servicos.html'
+      url: '/servicos'
     },
     {
       termos: ['guest portal', 'guestportal', 'guest', 'portal', 'captive', 'hotspot', 'visitante', 'visitantes', 'lead', 'leads', 'captar', 'captacao', 'b2b', 'cnpj', 'erp', 'clientes', 'vender'],
       peso: 2,
       titulo: '📶 Guest Portal',
       resposta: 'Transforme o Wi-Fi de visitantes em captação de clientes: o visitante se cadastra, e sua equipe comercial recebe o contato no WhatsApp.',
-      url: 'produtos.html'
+      url: '/produtos'
     },
     {
       termos: ['wifi', 'wi fi', 'unifi', 'ubiquiti', 'sinal', 'antena', 'antenas', 'access point', 'roaming'],
       peso: 2,
       titulo: '📡 Wi-Fi Corporativo',
       resposta: 'Projetamos e instalamos redes Wi-Fi com Ubiquiti UniFi, com a rede de visitantes separada da rede da sua operação.',
-      url: 'wifi.html'
+      url: '/wifi'
     },
     {
       termos: ['servidor', 'servidores', 'linux', 'ubuntu', 'docker', 'postgres', 'postgresql', 'banco de dados', 'vps', 'nuvem', 'cloud'],
       peso: 2,
       titulo: '🖥️ Servidores Linux',
       resposta: 'Instalamos, protegemos e monitoramos seus servidores, com backups automáticos.',
-      url: 'servidores.html'
+      url: '/servidores'
     },
     {
       termos: ['mikrotik', 'roteador', 'roteadores', 'rede', 'redes', 'internet', 'failover', 'vpn', 'infraestrutura', 'monitorar', 'monitoramento'],
       peso: 1,
       titulo: '🛡️ Redes e Infraestrutura',
       resposta: 'Configuramos roteadores MikroTik com troca automática de internet em caso de queda, alertas e regras de segurança.',
-      url: 'servicos.html'
+      url: '/servicos'
     },
     {
       termos: ['filial', 'filiais', 'unidade', 'unidades', 'loja', 'lojas', 'franquia', 'franquias'],
       peso: 1,
       titulo: '🏢 Empresas com Várias Filiais',
       resposta: 'Atendemos operações com várias unidades. Conte quantas filiais você tem e montamos uma proposta.',
-      url: 'contato.html'
+      url: '/contato'
     },
     {
       termos: ['galeria', 'tela', 'telas', '3d', 'foto', 'fotos', 'print', 'prints', 'demonstracao'],
       peso: 1,
       titulo: '🖼️ Galeria 3D',
       resposta: 'Veja as telas do Guest Portal e do painel comercial.',
-      url: 'galeria.html'
+      url: '/galeria'
     },
     {
       termos: ['quem somos', 'sobre', 'socios', 'historia'],
       peso: 1,
       titulo: '🤝 Sobre a Malha',
       resposta: 'Conheça a empresa e a nossa forma de trabalhar.',
-      url: 'sobre.html'
+      url: '/sobre'
     },
     {
       termos: ['contato', 'diagnostico', 'proposta', 'falar', 'orcamento', 'email', 'e mail', 'especialista'],
       peso: 1,
       titulo: '🚀 Proposta e Diagnóstico',
       resposta: 'Agende uma conversa de 15 minutos, gratuita e sem compromisso.',
-      url: 'contato.html'
+      url: '/contato'
     }
   ];
 
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (item) {
       caixaResposta.innerHTML = `<strong>${item.titulo}:</strong> ${item.resposta}<br><a href="${item.url}" style="${estiloLink}">Abrir esta página →</a>`;
     } else {
-      caixaResposta.innerHTML = `💡 Não encontrei uma resposta pronta para isso.<br><a href="contato.html" style="${estiloLink}">Falar com um especialista →</a>`;
+      caixaResposta.innerHTML = `💡 Não encontrei uma resposta pronta para isso.<br><a href="/contato" style="${estiloLink}">Falar com um especialista →</a>`;
     }
     caixaResposta.style.display = 'block';
   };
@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const executarBuscaHeader = (texto) => {
     if (!texto || texto.trim().length === 0) return;
     const item = encontrarResposta(texto);
-    window.location.href = item ? item.url : 'contato.html';
+    window.location.href = item ? item.url : '/contato';
   };
 
   headerBuscaInput?.addEventListener('keydown', (evento) => {
@@ -973,7 +973,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   iniciarTypewriterUnifi();
 
+  /* -------------------------------------------------------------------------
+   * 19. Pausa as animações contínuas que estão fora da tela
+   * Elas continuam de onde pararam quando voltam a aparecer.
+   * ------------------------------------------------------------------------- */
+  const pausarAnimacoesForaDaTela = () => {
+    if (!('IntersectionObserver' in window) || !document.getAnimations) return;
+
+    const observador = new IntersectionObserver((itens) => {
+      itens.forEach((item) => {
+        item.target.classList.toggle('animacao-pausada', !item.isIntersecting);
+      });
+    }, { rootMargin: '100px' });
+
+    const elementosAnimados = document.getAnimations()
+      .filter((animacao) => animacao.effect?.getTiming().iterations === Infinity)
+      .map((animacao) => animacao.effect.target);
+    new Set(elementosAnimados).forEach((elemento) => observador.observe(elemento));
+  };
+
+  pausarAnimacoesForaDaTela();
+
 });
-
-
-
