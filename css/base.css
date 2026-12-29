@@ -174,3 +174,10 @@ button, input, select, textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* Animações contínuas fora da tela ficam em pausa (classe controlada pelo main.js) */
+.animacao-pausada,
+.animacao-pausada::before,
+.animacao-pausada::after {
+  animation-play-state: paused !important;
+}

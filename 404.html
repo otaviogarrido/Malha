@@ -12,7 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Folha de Estilos Modular -->
-  <link rel="stylesheet" href="css/main.css?v=40">
+  <link rel="stylesheet" href="css/variables.css?v=41">
+  <link rel="stylesheet" href="css/base.css?v=41">
+  <link rel="stylesheet" href="css/layout.css?v=41">
+  <link rel="stylesheet" href="css/components.css?v=41">
+  <link rel="stylesheet" href="css/responsive.css?v=41">
   <!-- Favicon Oficial da Malha -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=28">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=28">
@@ -27,7 +31,7 @@
   <header class="site-header">
     <div class="container site-nav">
       <div class="header-lado-esquerdo">
-        <a href="index.html" class="site-logo" aria-label="Malha - Página Inicial">
+        <a href="/" class="site-logo" aria-label="Malha - Página Inicial">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M14 2L17.5 10.5L26 14L17.5 17.5L14 26L10.5 17.5L2 14L10.5 10.5L14 2Z" fill="#1d68ff" />
             <circle cx="14" cy="14" r="3.2" fill="#ffffff" />
@@ -37,7 +41,7 @@
       </div>
 
       <div class="header-lado-direito">
-        <a href="sobre.html" class="btn btn-primary btn-sm header-btn-sobre">Sobre Nós</a>
+        <a href="/sobre" class="btn btn-primary btn-sm header-btn-sobre">Sobre Nós</a>
         <button type="button" class="btn btn-primary btn-solar btn-sm btn-abrir-modal-diagnostico">Fale Conosco</button>
       </div>
     </div>
@@ -47,14 +51,14 @@
   <div class="nav-faixa-superior" aria-label="Navegação por categorias e soluções">
     <div class="container">
       <ul class="nav-faixa-pills">
-        <li><a href="index.html" class="nav-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Início</a></li>
-        <li><a href="produtos.html" class="nav-pill">Produtos</a></li>
-        <li><a href="servicos.html" class="nav-pill">Serviços</a></li>
-        <li><a href="servidores.html" class="nav-pill">Servidores</a></li>
-        <li><a href="wifi.html" class="nav-pill">Wi-Fi UniFi</a></li>
-        <li><a href="galeria.html" class="nav-pill">Galeria 3D</a></li>
-        <li><a href="planos.html" class="nav-pill">Planos</a></li>
-        <li><a href="contato.html" class="nav-pill">Contato</a></li>
+        <li><a href="/" class="nav-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Início</a></li>
+        <li><a href="/produtos" class="nav-pill">Produtos</a></li>
+        <li><a href="/servicos" class="nav-pill">Serviços</a></li>
+        <li><a href="/servidores" class="nav-pill">Servidores</a></li>
+        <li><a href="/wifi" class="nav-pill">Wi-Fi UniFi</a></li>
+        <li><a href="/galeria" class="nav-pill">Galeria 3D</a></li>
+        <li><a href="/planos" class="nav-pill">Planos</a></li>
+        <li><a href="/contato" class="nav-pill">Contato</a></li>
       </ul>
     </div>
   </div>
@@ -72,8 +76,8 @@
             O link que você tentou acessar não foi localizado. Use os botões abaixo para retornar à navegação ou fale diretamente com a nossa equipe.
           </p>
           <div class="banner-dell-acoes" style="justify-content: center;">
-            <a href="index.html" class="btn btn-primary btn-lg">Voltar para o Início</a>
-            <a href="contato.html" class="btn btn-primary btn-solar btn-lg">Falar com Suporte</a>
+            <a href="/" class="btn btn-primary btn-lg">Voltar para o Início</a>
+            <a href="/contato" class="btn btn-primary btn-solar btn-lg">Falar com Suporte</a>
           </div>
         </div>
       </div>
@@ -102,15 +106,15 @@
         <div class="footer-col">
           <div class="footer-col-titulo" style="color: #ffffff !important;">Navegação Rápida</div>
           <ul class="footer-links">
-            <li><a href="index.html" style="color: #cbd5e1 !important;">Início</a></li>
-            <li><a href="produtos.html" style="color: #cbd5e1 !important;">Produtos & Guest Portal</a></li>
-            <li><a href="servicos.html" style="color: #cbd5e1 !important;">Serviços Especializados</a></li>
-            <li><a href="wifi.html" style="color: #cbd5e1 !important;">Wi-Fi UniFi</a></li>
-            <li><a href="galeria.html" style="color: #cbd5e1 !important;">Galeria 3D</a></li>
-            <li><a href="planos.html" style="color: #cbd5e1 !important;">Planos & Preços</a></li>
-            <li><a href="sobre.html" style="color: #cbd5e1 !important;">Sobre Nós</a></li>
-            <li><a href="contato.html" style="color: #cbd5e1 !important;">Contato</a></li>
-            <li><a href="privacidade.html" style="color: #cbd5e1 !important;">Política de Privacidade</a></li>
+            <li><a href="/" style="color: #cbd5e1 !important;">Início</a></li>
+            <li><a href="/produtos" style="color: #cbd5e1 !important;">Produtos & Guest Portal</a></li>
+            <li><a href="/servicos" style="color: #cbd5e1 !important;">Serviços Especializados</a></li>
+            <li><a href="/wifi" style="color: #cbd5e1 !important;">Wi-Fi UniFi</a></li>
+            <li><a href="/galeria" style="color: #cbd5e1 !important;">Galeria 3D</a></li>
+            <li><a href="/planos" style="color: #cbd5e1 !important;">Planos & Preços</a></li>
+            <li><a href="/sobre" style="color: #cbd5e1 !important;">Sobre Nós</a></li>
+            <li><a href="/contato" style="color: #cbd5e1 !important;">Contato</a></li>
+            <li><a href="/privacidade" style="color: #cbd5e1 !important;">Política de Privacidade</a></li>
           </ul>
         </div>
 
@@ -186,7 +190,7 @@
           Confirmar Agendamento de Diagnóstico
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
-<p class="form-aviso-privacidade">Usamos seus dados apenas para responder ao seu contato. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+<p class="form-aviso-privacidade">Usamos seus dados apenas para responder ao seu contato. Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
       </form>
 
       
@@ -208,6 +212,10 @@
   </div>
 
 
-  <script src="js/main.js?v=40"></script>
+  <script src="js/main.js?v=41"></script>
+  <!-- Prepara a próxima página quando a pessoa aponta para um link (Chrome e Edge) -->
+  <script type="speculationrules">
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/cdn-cgi/*"}}]}, "eagerness": "moderate"}]}
+  </script>
 </body>
 </html>

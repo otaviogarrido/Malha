@@ -12,7 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Folha de Estilos Modular Reorganizada -->
-  <link rel="stylesheet" href="css/main.css?v=40">
+  <link rel="stylesheet" href="css/variables.css?v=41">
+  <link rel="stylesheet" href="css/base.css?v=41">
+  <link rel="stylesheet" href="css/layout.css?v=41">
+  <link rel="stylesheet" href="css/components.css?v=41">
+  <link rel="stylesheet" href="css/responsive.css?v=41">
   <!-- Favicon Oficial da Malha -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=28">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=28">
@@ -39,7 +43,7 @@
     <div class="container site-nav">
       <div class="header-lado-esquerdo">
         <!-- Logotipo Estilo Template -->
-        <a href="index.html" class="site-logo" aria-label="Malha - Página Inicial">
+        <a href="/" class="site-logo" aria-label="Malha - Página Inicial">
           <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M14 2L17.5 10.5L26 14L17.5 17.5L14 26L10.5 17.5L2 14L10.5 10.5L14 2Z" fill="#1d68ff" />
             <circle cx="14" cy="14" r="3.2" fill="#ffffff" />
@@ -70,7 +74,7 @@
 
       <!-- Ações do Cabeçalho: Sobre Nós e Fale Conosco -->
       <div class="nav-acoes">
-        <a href="sobre.html" class="btn btn-primary btn-sm header-btn-sobre">Sobre Nós</a>
+        <a href="/sobre" class="btn btn-primary btn-sm header-btn-sobre">Sobre Nós</a>
         <button type="button" class="btn btn-primary btn-solar btn-sm btn-abrir-modal-diagnostico">Fale Conosco</button>
         <button class="botao-menu-mobile" aria-label="Abrir menu de navegação" aria-expanded="false">
           <svg class="icone-hamburguer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -91,14 +95,14 @@
       <button type="button" class="menu-mobile-fechar-btn" style="background: none; border: none; color: #ffffff; font-size: 1.4rem; cursor: pointer; padding: 4px 8px; line-height: 1;" aria-label="Fechar menu">✕</button>
     </div>
 <ul class="menu-mobile-links">
-      <li><a href="index.html" style="color:var(--cor-primaria); font-weight:700;">Início <span>→</span></a></li>
-      <li><a href="produtos.html">Produtos & Guest Portal <span>→</span></a></li>
-      <li><a href="servicos.html">Serviços de TI <span>→</span></a></li>
-      <li><a href="servidores.html">Servidores Linux <span>→</span></a></li>
-      <li><a href="wifi.html">Wi-Fi UniFi <span>→</span></a></li>
-      <li><a href="galeria.html">Galeria 3D <span>→</span></a></li>
-      <li><a href="planos.html">Planos <span>→</span></a></li>
-      <li><a href="contato.html">Contato <span>→</span></a></li>
+      <li><a href="/" style="color:var(--cor-primaria); font-weight:700;">Início <span>→</span></a></li>
+      <li><a href="/produtos">Produtos & Guest Portal <span>→</span></a></li>
+      <li><a href="/servicos">Serviços de TI <span>→</span></a></li>
+      <li><a href="/servidores">Servidores Linux <span>→</span></a></li>
+      <li><a href="/wifi">Wi-Fi UniFi <span>→</span></a></li>
+      <li><a href="/galeria">Galeria 3D <span>→</span></a></li>
+      <li><a href="/planos">Planos <span>→</span></a></li>
+      <li><a href="/contato">Contato <span>→</span></a></li>
     </ul>
     <div>
       <button type="button" class="btn btn-primary btn-solar btn-abrir-modal-diagnostico" style="width: 100%;">Falar com a Malha</button>
@@ -112,14 +116,14 @@
   <div class="nav-faixa-superior" aria-label="Navegação por categorias e soluções">
     <div class="container">
       <ul class="nav-faixa-pills">
-        <li><a href="index.html" class="nav-pill active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Início</a></li>
-        <li><a href="produtos.html" class="nav-pill">Produtos</a></li>
-        <li><a href="servicos.html" class="nav-pill">Serviços</a></li>
-        <li><a href="servidores.html" class="nav-pill">Servidores</a></li>
-        <li><a href="wifi.html" class="nav-pill">Wi-Fi UniFi</a></li>
-        <li><a href="galeria.html" class="nav-pill">Galeria 3D</a></li>
-        <li><a href="planos.html" class="nav-pill">Planos</a></li>
-        <li><a href="contato.html" class="nav-pill">Contato</a></li>
+        <li><a href="/" class="nav-pill active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg> Início</a></li>
+        <li><a href="/produtos" class="nav-pill">Produtos</a></li>
+        <li><a href="/servicos" class="nav-pill">Serviços</a></li>
+        <li><a href="/servidores" class="nav-pill">Servidores</a></li>
+        <li><a href="/wifi" class="nav-pill">Wi-Fi UniFi</a></li>
+        <li><a href="/galeria" class="nav-pill">Galeria 3D</a></li>
+        <li><a href="/planos" class="nav-pill">Planos</a></li>
+        <li><a href="/contato" class="nav-pill">Contato</a></li>
       </ul>
     </div>
   </div>
@@ -142,7 +146,7 @@
             Prospecção B2B com GuestPortal-WiFi: transforme seu Wi-Fi em captador de leads qualificados, com experiência em postos de combustível e empresas com várias filiais. Além disso, desenvolvemos Chatbots, Sites e Automações com IA sob medida para o seu negócio. Toda a infraestrutura gerenciada por nós, com o melhor custo-benefício do mercado.
           </p>
           <div class="hero-ctas">
-            <a href="produtos.html" class="btn btn-primary btn-lg">
+            <a href="/produtos" class="btn btn-primary btn-lg">
               Quero Captar Mais Clientes
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
@@ -431,10 +435,18 @@
               }
 
               pacmanEl.setAttribute('transform', 'translate(' + px.toFixed(1) + ', ' + py.toFixed(1) + ')');
-              requestAnimationFrame(updateCarrier);
+              quadro = visivel ? requestAnimationFrame(updateCarrier) : 0;
             }
 
-            requestAnimationFrame(updateCarrier);
+            // Só anima enquanto o desenho está na tela, para poupar processador e bateria
+            var visivel = false, quadro = 0;
+            new IntersectionObserver(function(entradas) {
+              visivel = entradas[entradas.length - 1].isIntersecting;
+              if (visivel && !quadro) {
+                lastTimestamp = null;
+                quadro = requestAnimationFrame(updateCarrier);
+              }
+            }, { rootMargin: '100px' }).observe(pacmanEl.ownerSVGElement);
           })();
         </script>
       </div>
@@ -586,7 +598,7 @@
         <div class="hub-solucoes-grid">
           
           <!-- Card 1: Guest Portal -->
-          <a href="produtos.html" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
+          <a href="/produtos" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
             <div class="hub-card-dark" style="background-color: #0d213b !important; border: 1px solid rgba(56, 189, 248, 0.22) !important;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <span class="badge" style="background: rgba(29, 104, 255, 0.22); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.45);">Software & Wi-Fi</span>
@@ -603,7 +615,7 @@
           </a>
 
           <!-- Card 2: Chatbots & Agentes de IA -->
-          <a href="servicos.html" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
+          <a href="/servicos" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
             <div class="hub-card-dark" style="background-color: #0d213b !important; border: 1px solid rgba(56, 189, 248, 0.22) !important;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <span class="badge" style="background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);">Desenvolvimento Sob Medida</span>
@@ -620,7 +632,7 @@
           </a>
 
           <!-- Card 3: TI Gerenciada & Automações -->
-          <a href="servidores.html" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
+          <a href="/servidores" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
             <div class="hub-card-dark" style="background-color: #0d213b !important; border: 1px solid rgba(56, 189, 248, 0.22) !important;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <span class="badge" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);">Infraestrutura</span>
@@ -637,7 +649,7 @@
           </a>
 
           <!-- Card 4: Redes Wi-Fi Empresariais -->
-          <a href="wifi.html" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
+          <a href="/wifi" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
             <div class="hub-card-dark" style="background-color: #0d213b !important; border: 1px solid rgba(56, 189, 248, 0.22) !important;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <span class="badge" style="background: rgba(6, 182, 212, 0.2); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.45);">Redes Corporativas</span>
@@ -654,7 +666,7 @@
           </a>
 
           <!-- Card 5: Galeria 3D -->
-          <a href="galeria.html" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
+          <a href="/galeria" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
             <div class="hub-card-dark" style="background-color: #0d213b !important; border: 1px solid rgba(56, 189, 248, 0.22) !important;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <span class="badge" style="background: rgba(139, 92, 246, 0.2); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.45);">Interativo</span>
@@ -671,7 +683,7 @@
           </a>
 
           <!-- Card 6: Planos Sem Fidelidade -->
-          <a href="planos.html" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
+          <a href="/planos" style="text-decoration: none; color: inherit; display: block;" class="hub-card-link">
             <div class="hub-card-dark" style="background-color: #0d213b !important; border: 1px solid rgba(56, 189, 248, 0.22) !important;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
                 <span class="badge" style="background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45);">Transparência</span>
@@ -751,22 +763,22 @@
         <div class="footer-col">
           <h4 style="color: #ffffff !important;">Produto</h4>
           <ul>
-            <li><a href="produtos.html" style="color: #cbd5e1;">Guest Portal & Wi-Fi Analytics</a></li>
-            <li><a href="produtos.html#fluxo-guestportal" style="color: #cbd5e1;">Captura & Conformidade LGPD</a></li>
-            <li><a href="produtos.html#fluxo-guestportal" style="color: #cbd5e1;">Enriquecimento de CNPJ & Frotas</a></li>
-            <li><a href="servicos.html" style="color: #cbd5e1;">Chatbots & Agentes de IA</a></li>
+            <li><a href="/produtos" style="color: #cbd5e1;">Guest Portal & Wi-Fi Analytics</a></li>
+            <li><a href="/produtos#fluxo-guestportal" style="color: #cbd5e1;">Captura & Conformidade LGPD</a></li>
+            <li><a href="/produtos#fluxo-guestportal" style="color: #cbd5e1;">Enriquecimento de CNPJ & Frotas</a></li>
+            <li><a href="/servicos" style="color: #cbd5e1;">Chatbots & Agentes de IA</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4 style="color: #ffffff !important;">Serviços</h4>
           <ul>
-            <li><a href="servicos.html" style="color: #cbd5e1;">Desenvolvimento Sob Medida</a></li>
-            <li><a href="servicos.html" style="color: #cbd5e1;">Automação com Agentes de IA</a></li>
-            <li><a href="servicos.html" style="color: #cbd5e1;">Sites & Landing Pages</a></li>
-            <li><a href="servicos.html" style="color: #cbd5e1;">Integrações & APIs via n8n</a></li>
-            <li><a href="servidores.html" style="color: #cbd5e1;">Infraestrutura Gerenciada</a></li>
-            <li><a href="servicos.html" style="color: #cbd5e1;">Backup & Disaster Recovery</a></li>
+            <li><a href="/servicos" style="color: #cbd5e1;">Desenvolvimento Sob Medida</a></li>
+            <li><a href="/servicos" style="color: #cbd5e1;">Automação com Agentes de IA</a></li>
+            <li><a href="/servicos" style="color: #cbd5e1;">Sites & Landing Pages</a></li>
+            <li><a href="/servicos" style="color: #cbd5e1;">Integrações & APIs via n8n</a></li>
+            <li><a href="/servidores" style="color: #cbd5e1;">Infraestrutura Gerenciada</a></li>
+            <li><a href="/servicos" style="color: #cbd5e1;">Backup & Disaster Recovery</a></li>
           </ul>
         </div>
 
@@ -774,10 +786,10 @@
           <h4 style="color: #ffffff !important;">Empresa</h4>
           <ul>
             <li><a href="#assistente" style="color: #cbd5e1;">Como Funciona</a></li>
-            <li><a href="galeria.html" style="color: #cbd5e1;">Galeria 3D</a></li>
-            <li><a href="planos.html" style="color: #cbd5e1;">Planos e Preços</a></li>
-            <li><a href="contato.html" style="color: #cbd5e1;">Contato & Diagnóstico</a></li>
-            <li><a href="privacidade.html" style="color: #cbd5e1;">Política de Privacidade</a></li>
+            <li><a href="/galeria" style="color: #cbd5e1;">Galeria 3D</a></li>
+            <li><a href="/planos" style="color: #cbd5e1;">Planos e Preços</a></li>
+            <li><a href="/contato" style="color: #cbd5e1;">Contato & Diagnóstico</a></li>
+            <li><a href="/privacidade" style="color: #cbd5e1;">Política de Privacidade</a></li>
           </ul>
         </div>
       </div>
@@ -849,7 +861,7 @@
           Confirmar Agendamento de Diagnóstico
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
-<p class="form-aviso-privacidade">Usamos seus dados apenas para responder ao seu contato. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+<p class="form-aviso-privacidade">Usamos seus dados apenas para responder ao seu contato. Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
       </form>
 
       
@@ -871,6 +883,10 @@
   </div>
 
   <!-- Scripts Interativos -->
-  <script src="js/main.js?v=40"></script>
+  <script src="js/main.js?v=41"></script>
+  <!-- Prepara a próxima página quando a pessoa aponta para um link (Chrome e Edge) -->
+  <script type="speculationrules">
+  {"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/cdn-cgi/*"}}]}, "eagerness": "moderate"}]}
+  </script>
 </body>
 </html>
