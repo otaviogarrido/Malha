@@ -12,12 +12,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Folha de Estilos Modular -->
-  <link rel="stylesheet" href="css/main.css?v=28">
+  <link rel="stylesheet" href="css/main.css?v=40">
   <!-- Favicon Oficial da Malha -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=28">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=28">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=28">
   <link rel="shortcut icon" href="favicon.ico?v=28">
+  <!-- Prévia do link em redes sociais e WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Malha">
+  <meta property="og:url" content="https://malha.dev.br/servicos">
+  <meta property="og:title" content="Serviços de TI — Malha">
+  <meta property="og:description" content="Chatbots com IA, automações, sites, redes e backup, sob medida para a sua empresa.">
+  <meta property="og:image" content="https://malha.dev.br/assets/og-malha.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -141,7 +152,7 @@
         <div class="secao-topo">
           <span class="secao-tag secao-tag-solar">SOLUÇÕES SOB MEDIDA</span>
           <h2>Tecnologia robusta para o seu negócio não parar.</h2>
-          <p>Desenvolvemos e gerenciamos a infraestrutura da sua empresa. Tenha a tranquilidade de uma operação segura, com suporte especializado, IA e processos à prova de falhas.</p>
+          <p>Desenvolvemos e gerenciamos a infraestrutura da sua empresa. Tenha a tranquilidade de uma operação segura, com suporte especializado, IA e processos bem definidos.</p>
         </div>
 
         <div class="services-grid">
@@ -175,7 +186,7 @@
               <line x1="6" y1="18" x2="6.01" y2="18"/>
             </svg>
             <h3>Redes e Roteadores de Alta Performance</h3>
-            <p>Configuração avançada de roteadores para que sua rede nunca caia. Com failover automático (se uma internet cai, a outra assume), alertas e bloqueios de segurança que protegem a sua operação.</p>
+            <p>Configuração avançada de roteadores para reduzir ao máximo as quedas da sua rede. Com failover automático (se uma internet cai, a outra assume), alertas e bloqueios de segurança que protegem a sua operação.</p>
           </div>
 
           <!-- Serviço 4: Agentes de IA & Atendimento Automático -->
@@ -228,7 +239,7 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
             <h3>Backup & Recuperação de Desastres</h3>
-            <p>Sua empresa não pode parar. Criamos planos de contingência com backups automáticos, testes periódicos de restauração e rollback rápido para garantir zero perda de dados críticos.</p>
+            <p>Sua empresa não pode parar. Criamos planos de contingência com backups automáticos, testes periódicos de restauração e rollback rápido para reduzir ao máximo o risco de perder dados críticos.</p>
           </div>
         </div>
       </div>
@@ -320,6 +331,7 @@
             <li><a href="galeria.html" style="color: #cbd5e1;">Galeria 3D</a></li>
             <li><a href="planos.html" style="color: #cbd5e1;">Planos e Preços</a></li>
             <li><a href="contato.html" style="color: #cbd5e1;">Contato & Diagnóstico</a></li>
+            <li><a href="privacidade.html" style="color: #cbd5e1;">Política de Privacidade</a></li>
           </ul>
         </div>
       </div>
@@ -353,7 +365,7 @@
 
       <div class="form-mensagem-erro" id="diagnostico-erro" role="alert"></div>
 
-      <form id="form-diagnostico" action="https://formsubmit.co/contato@malha.dev.br" method="POST" target="iframe-envio-silencioso" novalidate>
+      <form id="form-diagnostico" action="https://formsubmit.co/contato@malha.dev.br" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Novo Agendamento de Diagnostico Tecnico - Malha">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -391,14 +403,15 @@
           Confirmar Agendamento de Diagnóstico
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
+<p class="form-aviso-privacidade">Usamos seus dados apenas para responder ao seu contato. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
       </form>
 
-      <iframe name="iframe-envio-silencioso" id="iframe-envio-silencioso" style="display:none; width:0; height:0; border:none;"></iframe>
+      
 
       <div class="form-mensagem-sucesso" id="diagnostico-sucesso">
         <div style="font-size: 2.5rem; margin-bottom: 8px; color: var(--cor-destaque-verde);">✓</div>
         <h4>Diagnóstico Solicitado com Sucesso!</h4>
-        <p>Recebemos suas informações. Os dados foram salvos no registro e enviados para nossa equipe técnica em <strong>contato@malha.dev.br</strong>.</p>
+        <p>Recebemos suas informações e vamos entrar em contato em breve.</p>
         <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
           <a href="#" id="diagnostico-link-email-contingencia" class="btn btn-secondary" style="font-size: 0.88rem;">
             ✉️ Enviar cópia pelo meu aplicativo de E-mail
@@ -412,6 +425,6 @@
   </div>
 
   <!-- Scripts Interativos -->
-  <script src="js/main.js?v=28"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>

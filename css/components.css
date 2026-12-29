@@ -4624,3 +4624,119 @@
     max-width: 134px;
   }
 }
+
+/* --- Painel de exemplo com dados fictícios (Galeria 3D) --- */
+.painel-demo {
+  width: 90%;
+  margin-top: -64px;
+  padding: 14px 16px;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  font-size: 0.7rem;
+  text-align: left;
+}
+
+.painel-demo-topo {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.painel-demo-aviso {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.painel-demo-linha {
+  display: grid;
+  grid-template-columns: 1.6fr 1.2fr 0.7fr 1.1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 0;
+  border-top: 1px solid #e8edf5;
+}
+
+.painel-demo-cabecalho {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.painel-demo-linha small {
+  display: block;
+  color: #64748b;
+  font-size: 0.58rem;
+}
+
+.painel-demo-linha i {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.6rem;
+}
+
+.painel-demo .st-novo { background: #f1f5f9; color: #475569; }
+.painel-demo .st-contatado { background: #eaf2ff; color: #1453d4; }
+.painel-demo .st-proposta { background: #f5f3ff; color: #6d28d9; }
+.painel-demo .st-fechou { background: #ecfdf5; color: #047857; }
+
+@media (max-width: 640px) {
+  .painel-demo { padding: 10px; font-size: 0.6rem; }
+  .painel-demo-topo strong { display: none; }
+  .painel-demo-linha { grid-template-columns: 1.6fr 1.2fr; }
+  .painel-demo-linha > span:nth-child(2),
+  .painel-demo-linha > span:nth-child(3) { display: none; }
+}
+
+/* --- Aviso de privacidade abaixo dos formulários --- */
+.form-aviso-privacidade {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+
+.form-aviso-privacidade a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+
+/* --- Página Política de Privacidade --- */
+.politica-conteudo {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.politica-conteudo h2 {
+  font-size: 1.35rem;
+  margin: 36px 0 12px;
+}
+
+.politica-conteudo p,
+.politica-conteudo li {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--cor-texto-secundario);
+}
+
+.politica-conteudo ul {
+  margin: 12px 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.politica-conteudo a {
+  color: var(--cor-primaria);
+  font-weight: 600;
+}

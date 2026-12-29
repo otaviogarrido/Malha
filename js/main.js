@@ -70,107 +70,164 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* -------------------------------------------------------------------------
-   * 3. Barra de Busca e Assistente Rápido (Inspirado no Modelo Dell)
+   * 3. Assistente Rápido da Página Inicial
    * ------------------------------------------------------------------------- */
   const campoBuscaAssistente = document.querySelector('.assistente-input');
   const botaoBuscaAssistente = document.querySelector('.assistente-btn-enviar');
   const pilulasAtalho = document.querySelectorAll('.pilula-atalho');
   const caixaResposta = document.querySelector('.assistente-resposta-box');
 
-  // Base de conhecimento rápida para respostas instantâneas e direcionamento
+  // Cada assunto tem palavras-chave, uma resposta e a página de destino.
+  // "peso" maior vence quando a pergunta fala de dois assuntos ao mesmo tempo.
   const baseConhecimento = [
     {
-      termos: ['galeria', 'telas', 'interfaces', '3d', 'fotos', 'screenshots', 'prints', 'visualizar'],
-      resposta: '🖼️ <strong>Galeria 3D Interativa:</strong> Navegue pelas interfaces dos nossos sistemas em tempo real com visualização tridimensional.',
-      alvoId: 'galeria',
-      url: 'galeria.html'
-    },
-    {
-      termos: ['mikrotik', 'routerview', 'log', 'syslog', 'brute-force', 'roteador', 'wan', 'failover', 'vpn', 'infraestrutura', 'rede', 'gerenciada'],
-      resposta: '🛡️ <strong>Infraestrutura Gerenciada & Redes:</strong> Engenharia MikroTik, failover redundante dual-WAN e alta estabilidade 24/7.',
-      alvoId: 'servicos',
-      url: 'servicos.html'
-    },
-    {
-      termos: ['chatbot', 'chatbots', 'ia', 'inteligencia', 'inteligência', 'agente', 'agentes', 'atendimento'],
-      resposta: '🤖 <strong>Chatbots & Inteligência Artificial:</strong> Agentes autônomos para atendimento 24/7, qualificação de leads e automações inteligentes.',
-      alvoId: 'servicos',
-      url: 'servicos.html'
-    },
-    {
-      termos: ['site', 'sites', 'automacao', 'automação', 'automacoes', 'automações', 'n8n', 'workflow', 'conversao', 'conversão'],
-      resposta: '🌐 <strong>Sites de Alta Conversão & Automações:</strong> Landing pages modernas e fluxos inteligentes integrados para escalar seu negócio.',
-      alvoId: 'servicos',
-      url: 'servicos.html'
-    },
-    {
-      termos: ['zammad', 'helpdesk', 'whatsapp', 'chamado', 'ticket', 'suporte'],
-      resposta: '💬 <strong>Zammad & Helpdesk WhatsApp:</strong> Central unificada de chamados com filas inteligentes e atendimento ágil.',
-      alvoId: 'servicos',
-      url: 'servicos.html'
-    },
-    {
-      termos: ['wifi', 'wi-fi', 'unifi', 'captive', 'guest', 'visitante', 'hotspot', 'portal', 'leads', 'captar', 'captação', 'b2b', 'cnpj', 'erp'],
-      resposta: '📶 <strong>Captação B2B (GuestPortal-WiFi):</strong> Transforme sua rede em máquina de vendas, capture contatos qualificados e gere mais negócios.',
-      alvoId: 'produtos',
-      url: 'produtos.html'
-    },
-    {
-      termos: ['servidor', 'servidores', 'linux', 'ubuntu', 'docker', 'postgres', 'banco de dados'],
-      resposta: '🖥️ <strong>Servidores Linux:</strong> Hardening, provisionamento Docker, PostgreSQL com pgBackRest e monitoramento proativo.',
-      alvoId: 'servidores',
-      url: 'servidores.html'
-    },
-    {
-      termos: ['preco', 'preço', 'plano', 'planos', 'valor', 'custo', 'starter', 'operacao', 'operação', 'simular'],
-      resposta: '⚡ <strong>Planos Transparentes:</strong> Modelos sob medida para cada estágio do seu negócio, sem taxas escondidas.',
-      alvoId: 'planos',
+      termos: ['preco', 'precos', 'plano', 'planos', 'valor', 'valores', 'custo', 'custa', 'custam', 'quanto', 'mensalidade', 'simular', 'contratar'],
+      peso: 10,
+      titulo: '⚡ Planos e Preços',
+      resposta: 'O Guest Portal custa a partir de R$ 197/mês por CNPJ no plano On-Premise, ou R$ 549/mês por CNPJ no plano Cloud. A instalação é R$ 1.549, paga uma única vez. Os demais serviços são sob consulta.',
       url: 'planos.html'
     },
     {
-      termos: ['contato', 'diagnostico', 'diagnóstico', 'proposta', 'falar', 'orcamento', 'orçamento', 'email', 'solicitar'],
-      resposta: '🚀 <strong>Solicitar Proposta & Diagnóstico:</strong> Avaliação técnica e comercial sem compromisso para impulsionar suas operações.',
-      alvoId: 'contato',
+      termos: ['privacidade', 'lgpd', 'dados pessoais'],
+      peso: 5,
+      titulo: '🔒 Privacidade e LGPD',
+      resposta: 'Veja quais dados este site coleta, para que eles são usados e como pedir a exclusão.',
+      url: 'privacidade.html'
+    },
+    {
+      termos: ['posto', 'postos', 'gasolina', 'combustivel', 'combustiveis', 'conveniencia', 'frota', 'frotas'],
+      peso: 3,
+      titulo: '⛽ Postos de Combustível',
+      resposta: 'Temos experiência no segmento de postos. O Guest Portal usa o Wi-Fi do posto para captar clientes e identificar empresas com frota pelo CNPJ.',
+      url: 'produtos.html'
+    },
+    {
+      termos: ['backup', 'backups', 'recuperacao', 'desastre', 'restaurar', 'restauracao', 'contingencia'],
+      peso: 3,
+      titulo: '💾 Backup e Recuperação',
+      resposta: 'Criamos planos de contingência com backups automáticos e testes periódicos de restauração.',
+      url: 'servicos.html'
+    },
+    {
+      termos: ['chatbot', 'chatbots', 'bot', 'robo', 'ia', 'inteligencia artificial', 'agente', 'agentes', 'atendimento automatico'],
+      peso: 2,
+      titulo: '🤖 Chatbots e Agentes de IA',
+      resposta: 'Criamos assistentes que atendem 24 horas por dia, tiram dúvidas, qualificam o contato e passam para um vendedor na hora certa.',
+      url: 'servicos.html'
+    },
+    {
+      termos: ['zammad', 'helpdesk', 'chamado', 'chamados', 'ticket', 'tickets', 'atendimento', 'suporte', 'central'],
+      peso: 1,
+      titulo: '💬 Central de Atendimento',
+      resposta: 'Reunimos os atendimentos da sua equipe em uma única plataforma integrada ao WhatsApp, organizada por departamento.',
+      url: 'servicos.html'
+    },
+    {
+      termos: ['site', 'sites', 'landing page', 'landing pages', 'pagina', 'automacao', 'automacoes', 'automatizar', 'n8n', 'integracao', 'integracoes', 'planilha', 'planilhas'],
+      peso: 2,
+      titulo: '🌐 Sites e Automações',
+      resposta: 'Criamos sites e landing pages rápidos e conectamos seus sistemas para eliminar trabalho manual.',
+      url: 'servicos.html'
+    },
+    {
+      termos: ['guest portal', 'guestportal', 'guest', 'portal', 'captive', 'hotspot', 'visitante', 'visitantes', 'lead', 'leads', 'captar', 'captacao', 'b2b', 'cnpj', 'erp', 'clientes', 'vender'],
+      peso: 2,
+      titulo: '📶 Guest Portal',
+      resposta: 'Transforme o Wi-Fi de visitantes em captação de clientes: o visitante se cadastra, e sua equipe comercial recebe o contato no WhatsApp.',
+      url: 'produtos.html'
+    },
+    {
+      termos: ['wifi', 'wi fi', 'unifi', 'ubiquiti', 'sinal', 'antena', 'antenas', 'access point', 'roaming'],
+      peso: 2,
+      titulo: '📡 Wi-Fi Corporativo',
+      resposta: 'Projetamos e instalamos redes Wi-Fi com Ubiquiti UniFi, com a rede de visitantes separada da rede da sua operação.',
+      url: 'wifi.html'
+    },
+    {
+      termos: ['servidor', 'servidores', 'linux', 'ubuntu', 'docker', 'postgres', 'postgresql', 'banco de dados', 'vps', 'nuvem', 'cloud'],
+      peso: 2,
+      titulo: '🖥️ Servidores Linux',
+      resposta: 'Instalamos, protegemos e monitoramos seus servidores, com backups automáticos.',
+      url: 'servidores.html'
+    },
+    {
+      termos: ['mikrotik', 'roteador', 'roteadores', 'rede', 'redes', 'internet', 'failover', 'vpn', 'infraestrutura', 'monitorar', 'monitoramento'],
+      peso: 1,
+      titulo: '🛡️ Redes e Infraestrutura',
+      resposta: 'Configuramos roteadores MikroTik com troca automática de internet em caso de queda, alertas e regras de segurança.',
+      url: 'servicos.html'
+    },
+    {
+      termos: ['filial', 'filiais', 'unidade', 'unidades', 'loja', 'lojas', 'franquia', 'franquias'],
+      peso: 1,
+      titulo: '🏢 Empresas com Várias Filiais',
+      resposta: 'Atendemos operações com várias unidades. Conte quantas filiais você tem e montamos uma proposta.',
+      url: 'contato.html'
+    },
+    {
+      termos: ['galeria', 'tela', 'telas', '3d', 'foto', 'fotos', 'print', 'prints', 'demonstracao'],
+      peso: 1,
+      titulo: '🖼️ Galeria 3D',
+      resposta: 'Veja as telas do Guest Portal e do painel comercial.',
+      url: 'galeria.html'
+    },
+    {
+      termos: ['quem somos', 'sobre', 'socios', 'historia'],
+      peso: 1,
+      titulo: '🤝 Sobre a Malha',
+      resposta: 'Conheça a empresa e a nossa forma de trabalhar.',
+      url: 'sobre.html'
+    },
+    {
+      termos: ['contato', 'diagnostico', 'proposta', 'falar', 'orcamento', 'email', 'e mail', 'especialista'],
+      peso: 1,
+      titulo: '🚀 Proposta e Diagnóstico',
+      resposta: 'Agende uma conversa de 15 minutos, gratuita e sem compromisso.',
       url: 'contato.html'
     }
   ];
 
+  // Tira acentos, pontuação e maiúsculas: "Wi-Fi é ótimo!" vira " wi fi e otimo "
+  const normalizarTexto = (texto) => {
+    const limpo = String(texto || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+    return ` ${limpo} `;
+  };
+
+  // Compara palavras inteiras, para "filiais" não ser confundido com "ia"
+  const encontrarResposta = (texto) => {
+    const pergunta = normalizarTexto(texto);
+    let melhorItem = null;
+    let melhorPontuacao = 0;
+
+    baseConhecimento.forEach((item) => {
+      const acertos = item.termos.filter((termo) => pergunta.includes(` ${termo} `)).length;
+      const pontuacao = acertos * item.peso;
+      if (pontuacao > melhorPontuacao) {
+        melhorPontuacao = pontuacao;
+        melhorItem = item;
+      }
+    });
+
+    return melhorItem;
+  };
+
   const processarBusca = (texto) => {
-    if (!texto || texto.trim().length === 0) return;
+    if (!caixaResposta || !texto || texto.trim().length === 0) return;
 
-    const textoFormatado = texto.toLowerCase().trim();
-    let correspondencia = null;
+    const item = encontrarResposta(texto);
+    const estiloLink = 'color:var(--cor-primaria); font-weight:700; text-decoration:none; display:inline-block; margin-top:8px;';
 
-    for (const item of baseConhecimento) {
-      if (item.termos.some(termo => textoFormatado.includes(termo))) {
-        correspondencia = item;
-        break;
-      }
+    if (item) {
+      caixaResposta.innerHTML = `<strong>${item.titulo}:</strong> ${item.resposta}<br><a href="${item.url}" style="${estiloLink}">Abrir esta página →</a>`;
+    } else {
+      caixaResposta.innerHTML = `💡 Não encontrei uma resposta pronta para isso.<br><a href="contato.html" style="${estiloLink}">Falar com um especialista →</a>`;
     }
-
-    if (caixaResposta) {
-      if (correspondencia) {
-        caixaResposta.innerHTML = `${correspondencia.resposta} <br><a href="${correspondencia.url}" style="color:var(--cor-primaria); font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px; margin-top:8px;">Acessar página desta solução →</a>`;
-        caixaResposta.style.display = 'block';
-
-        // Se a seção alvo existir na página atual, rola suavemente
-        const secaoAlvo = document.getElementById(correspondencia.alvoId);
-        if (secaoAlvo) {
-          setTimeout(() => {
-            secaoAlvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            secaoAlvo.style.transition = 'all 0.3s ease';
-            secaoAlvo.style.outline = '2px solid var(--cor-primaria)';
-            secaoAlvo.style.borderRadius = '16px';
-            setTimeout(() => { 
-              secaoAlvo.style.outline = 'none'; 
-            }, 1800);
-          }, 300);
-        }
-      } else {
-        caixaResposta.innerHTML = `💡 Não encontrou exatamente? <a href="contato.html" style="color:var(--cor-primaria); font-weight:700;">Agende um diagnóstico técnico</a> de 15 minutos e tiramos todas as suas dúvidas.`;
-        caixaResposta.style.display = 'block';
-      }
-    }
+    caixaResposta.style.display = 'block';
   };
 
   botaoBuscaAssistente?.addEventListener('click', () => {
@@ -183,8 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Interação ao clicar nas pílulas rápidas
-  pilulasAtalho.forEach(pilula => {
+  pilulasAtalho.forEach((pilula) => {
     pilula.addEventListener('click', () => {
       const termo = pilula.getAttribute('data-busca') || pilula.textContent || '';
       if (campoBuscaAssistente) {
@@ -195,34 +251,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* -------------------------------------------------------------------------
-   * 4. Caixa de Pesquisa do Cabeçalho Superior (Estilo Dell)
+   * 4. Caixa de Pesquisa do Cabeçalho Superior
    * ------------------------------------------------------------------------- */
   const headerBuscaInput = document.querySelector('.header-busca-input');
   const headerBuscaBtn = document.querySelector('.header-busca-btn');
   const headerBuscaDropdown = document.querySelector('.header-busca-dropdown');
 
-  const executarBuscaHeader = (termo) => {
-    if (!termo || termo.trim().length === 0) return;
-    const txt = termo.toLowerCase().trim();
-    
-    // Procura na base de conhecimento
-    let correspondencia = null;
-    for (const item of baseConhecimento) {
-      if (item.termos.some(t => txt.includes(t) || t.includes(txt))) {
-        correspondencia = item;
-        break;
-      }
-    }
-    
-    if (correspondencia && correspondencia.url) {
-      window.location.href = correspondencia.url;
-    } else {
-      window.location.href = 'produtos.html';
-    }
+  const executarBuscaHeader = (texto) => {
+    if (!texto || texto.trim().length === 0) return;
+    const item = encontrarResposta(texto);
+    window.location.href = item ? item.url : 'contato.html';
   };
 
-  headerBuscaInput?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
+  headerBuscaInput?.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Enter') {
       executarBuscaHeader(headerBuscaInput.value);
     }
   });
@@ -231,39 +273,39 @@ document.addEventListener('DOMContentLoaded', () => {
     executarBuscaHeader(headerBuscaInput?.value);
   });
 
-  // Sugestões instantâneas ao digitar
+  // Sugestões enquanto a pessoa digita
   headerBuscaInput?.addEventListener('input', () => {
-    const val = headerBuscaInput.value.toLowerCase().trim();
     if (!headerBuscaDropdown) return;
+    const digitado = normalizarTexto(headerBuscaInput.value).trim();
 
-    if (val.length < 2) {
+    const resultados = digitado.length < 2 ? [] : baseConhecimento.filter((item) =>
+      item.termos.some((termo) => termo.startsWith(digitado)) ||
+      normalizarTexto(item.titulo).includes(` ${digitado}`)
+    );
+
+    const melhor = encontrarResposta(headerBuscaInput.value);
+    if (melhor && !resultados.includes(melhor)) resultados.unshift(melhor);
+
+    if (resultados.length === 0) {
       headerBuscaDropdown.style.display = 'none';
       headerBuscaDropdown.innerHTML = '';
       return;
     }
 
-    const resultados = baseConhecimento.filter(item => 
-      item.termos.some(t => t.includes(val)) || item.resposta.toLowerCase().includes(val)
-    ).slice(0, 4);
-
-    if (resultados.length > 0) {
-      headerBuscaDropdown.innerHTML = resultados.map(item => `
-        <li>
-          <a href="${item.url}" class="header-busca-item">
-            <span>🔍</span>
-            <span>${item.resposta.replace(/<[^>]*>?/gm, '').split(':')[0] || 'Solução Malha'}</span>
-          </a>
-        </li>
-      `).join('');
-      headerBuscaDropdown.style.display = 'block';
-    } else {
-      headerBuscaDropdown.style.display = 'none';
-    }
+    headerBuscaDropdown.innerHTML = resultados.slice(0, 4).map((item) => `
+      <li>
+        <a href="${item.url}" class="header-busca-item">
+          <span>🔍</span>
+          <span>${item.titulo}</span>
+        </a>
+      </li>
+    `).join('');
+    headerBuscaDropdown.style.display = 'block';
   });
 
-  // Fechar dropdown ao clicar fora
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.header-busca-box') && headerBuscaDropdown) {
+  // Fechar sugestões ao clicar fora
+  document.addEventListener('click', (evento) => {
+    if (!evento.target.closest('.header-busca-box') && headerBuscaDropdown) {
       headerBuscaDropdown.style.display = 'none';
     }
   });
@@ -354,144 +396,141 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Validacao e Envio do Formulario
-  // Usa envio nativo via <form target="iframe-envio-silencioso"> + onload do iframe
-  // Funciona tanto em file:// quanto em http/https
-  formDiagnostico?.addEventListener('submit', (evento) => {
-    evento.preventDefault();
+  // Envio dos formulários: janela "Fale Conosco" e página Contato.
+  // A mensagem de sucesso só aparece quando o FormSubmit confirma o envio.
+  const EMAIL_CONTATO = 'contato@malha.dev.br';
+  const URL_ENVIO = 'https://formsubmit.co/ajax/' + EMAIL_CONTATO;
+  const TEMPO_LIMITE_MS = 20000;
 
-    const nome = campoNome?.value.trim() || '';
-    const email = campoEmail?.value.trim() || '';
-    const telefone = campoTelefone?.value.replace(/\D/g, '') || '';
-    const mensagem = campoMensagem?.value.trim() || '';
+  // Versões antigas do site guardavam os contatos no navegador. Apaga o que sobrou.
+  try { localStorage.removeItem('malha_diagnosticos'); } catch (e) { /* sem armazenamento local */ }
 
-    // Ocultar erro anterior
-    if (mensagemErro) mensagemErro.style.display = 'none';
+  const emailValido = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
+  const telefoneValido = (valor) => {
+    const numeros = valor.replace(/\D/g, '');
+    return numeros.length === 10 || numeros.length === 11;
+  };
 
-    // Validacao 1: Nome obrigatorio
-    if (!nome) {
-      if (mensagemErro) {
-        mensagemErro.textContent = 'Por favor, informe seu nome completo.';
-        mensagemErro.style.display = 'block';
-      }
-      campoNome?.focus();
-      return;
+  // Junta os campos preenchidos, incluindo os ocultos (_subject, _template, _captcha)
+  const lerCampos = (form) => {
+    const dados = {};
+    new FormData(form).forEach((valor, chave) => { dados[chave] = String(valor).trim(); });
+    return dados;
+  };
+
+  // Monta um e-mail pronto, para a pessoa usar se o envio automático falhar
+  const montarLinkEmail = (dados) => {
+    const linhas = Object.keys(dados)
+      .filter((chave) => !chave.startsWith('_') && dados[chave])
+      .map((chave) => `- ${chave.replace(/_/g, ' ')}: ${dados[chave]}`);
+    const assunto = encodeURIComponent('Contato pelo site - ' + (dados.Nome || ''));
+    const corpo = encodeURIComponent('Olá, Malha!\n\n' + linhas.join('\n'));
+    return `mailto:${EMAIL_CONTATO}?subject=${assunto}&body=${corpo}`;
+  };
+
+  const enviarDados = async (dados) => {
+    const controle = new AbortController();
+    const cronometro = setTimeout(() => controle.abort(), TEMPO_LIMITE_MS);
+    try {
+      const resposta = await fetch(URL_ENVIO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(dados),
+        signal: controle.signal
+      });
+      const resultado = await resposta.json();
+      return resposta.ok && String(resultado.success) === 'true';
+    } catch (erro) {
+      console.error('Falha no envio do formulário:', erro);
+      return false;
+    } finally {
+      clearTimeout(cronometro);
     }
+  };
 
-    // Validacao 2: Pelo menos um entre e-mail ou telefone deve estar preenchido
-    const temEmailValido = email.length > 0 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const temTelefoneValido = telefone.length >= 10;
+  // "validar" devolve null se estiver tudo certo, ou { campo, texto } com o problema
+  const prepararFormulario = ({ form, caixaErro, caixaSucesso, linkCopia, validar }) => {
+    if (!form || !caixaErro || !caixaSucesso) return;
 
-    if (!temEmailValido && !temTelefoneValido) {
-      if (mensagemErro) {
-        if (email.length > 0 && !temEmailValido) {
-          mensagemErro.textContent = 'Por favor, insira um e-mail valido ou preencha o telefone com DDD.';
-        } else if (campoTelefone?.value.trim().length > 0 && !temTelefoneValido) {
-          mensagemErro.textContent = 'Por favor, insira um telefone valido com DDD (minimo 10 digitos) ou preencha o e-mail.';
-        } else {
-          mensagemErro.textContent = 'Por favor, preencha pelo menos um meio de contato: E-mail ou Telefone/WhatsApp.';
-        }
-        mensagemErro.style.display = 'block';
+    const mostrarErro = (texto, linkEmail) => {
+      caixaErro.textContent = texto;
+      if (linkEmail) {
+        const link = document.createElement('a');
+        link.href = linkEmail;
+        link.textContent = 'Enviar por e-mail';
+        link.style.cssText = 'display:block; margin-top:8px; font-weight:700; color:inherit;';
+        caixaErro.appendChild(link);
       }
-      if (!email) {
-        campoEmail?.focus();
-      } else {
-        campoTelefone?.focus();
-      }
-      return;
-    }
-
-    // Salvar o registro localmente (localStorage)
-    const novoLead = {
-      id: Date.now(),
-      nome: nome,
-      email: email || 'Nao informado',
-      telefone: campoTelefone?.value.trim() || 'Nao informado',
-      mensagem: mensagem || 'Nenhuma observacao',
-      dataCriacao: new Date().toLocaleString('pt-BR')
+      caixaErro.style.display = 'block';
+      caixaErro.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
-    try {
-      const historicoLeads = JSON.parse(localStorage.getItem('malha_diagnosticos') || '[]');
-      historicoLeads.push(novoLead);
-      localStorage.setItem('malha_diagnosticos', JSON.stringify(historicoLeads));
-    } catch (e) {
-      console.warn('Armazenamento local indisponivel:', e);
-    }
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      caixaErro.style.display = 'none';
 
-    // Verificacao de ambiente local (file://)
-    if (window.location.protocol === 'file:') {
-      if (mensagemErro) {
-        mensagemErro.innerHTML = '<strong>&#9888;&#65039; Modo de Arquivo Local (file://)</strong><br>O servi&#231;o de envio (FormSubmit) n&#227;o permite envios de p&#225;ginas abertas diretamente como arquivo local.<br><br><strong>Como testar:</strong><br>D&#234; dois cliques no arquivo <strong>iniciar-servidor.bat</strong> na pasta do projeto para abrir o site em servidor local (<code>http://localhost:8080</code>). L&#225; o envio de e-mails funciona 100%!';
-        mensagemErro.style.display = 'block';
+      const dados = lerCampos(form);
+      const problema = validar(dados);
+      if (problema) {
+        mostrarErro(problema.texto);
+        problema.campo?.focus({ preventScroll: true });
+        return;
       }
-      return;
-    }
-    // Botao de envio com feedback de carregamento
-    const botaoSubmit = formDiagnostico.querySelector('button[type="submit"]');
-    const textoOriginalBotao = botaoSubmit ? botaoSubmit.innerHTML : 'Confirmar Agendamento';
-    if (botaoSubmit) {
-      botaoSubmit.disabled = true;
-      botaoSubmit.innerHTML = 'Enviando... <span style="display:inline-block;">&#9203;</span>';
-    }
 
-    // Configurar link de contingencia por e-mail na tela de sucesso
-    const linkEmailSucesso = document.getElementById('diagnostico-link-email-contingencia');
-    if (linkEmailSucesso) {
-      const assunto = encodeURIComponent('Agendamento de Diagnostico Tecnico - ' + nome);
-      const corpo = encodeURIComponent(
-        'Ola Malha,\n\nSolicito agendamento de diagnostico tecnico:\n' +
-        '- Nome: ' + nome + '\n' +
-        '- E-mail: ' + (email || 'Nao informado') + '\n' +
-        '- Telefone/WhatsApp: ' + (campoTelefone?.value.trim() || 'Nao informado') + '\n' +
-        '- Observacoes: ' + (mensagem || 'Nenhuma') + '\n\n' +
-        'Data: ' + novoLead.dataCriacao
-      );
-      linkEmailSucesso.setAttribute('href', 'mailto:contato@malha.dev.br?subject=' + assunto + '&body=' + corpo);
-    }
+      const botao = form.querySelector('button[type="submit"]');
+      const conteudoOriginal = botao.innerHTML;
+      botao.disabled = true;
+      botao.textContent = 'Enviando...';
 
-    // -------------------------------------------------------------------------
-    // Detectar conclusao do envio via onload do iframe
-    // O FormSubmit redireciona para _next="about:blank" apos processar o POST.
-    // O onload dispara quando esse redirecionamento acontece — confirmando envio.
-    // -------------------------------------------------------------------------
-    const iframeEnvio = document.getElementById('iframe-envio-silencioso');
+      const enviado = await enviarDados(dados);
 
-    // Remover listeners anteriores
-    const iframeClone = iframeEnvio?.cloneNode(true);
-    if (iframeEnvio && iframeClone) {
-      iframeEnvio.parentNode.replaceChild(iframeClone, iframeEnvio);
-    }
+      botao.disabled = false;
+      botao.innerHTML = conteudoOriginal;
 
-    const iframeAtual = document.getElementById('iframe-envio-silencioso');
-
-    // Timeout de seguranca: mostrar sucesso apos 8s mesmo sem onload
-    const timeoutSeguranca = setTimeout(() => {
-      mostrarSucesso();
-    }, 8000);
-
-    if (iframeAtual) {
-      iframeAtual.onload = () => {
-        clearTimeout(timeoutSeguranca);
-        mostrarSucesso();
-      };
-    }
-
-    function mostrarSucesso() {
-      // Restaurar botao
-      if (botaoSubmit) {
-        botaoSubmit.disabled = false;
-        botaoSubmit.innerHTML = textoOriginalBotao;
+      if (!enviado) {
+        mostrarErro('Não conseguimos confirmar o envio. Tente de novo em instantes ou mande sua mensagem por e-mail:', montarLinkEmail(dados));
+        return;
       }
-      // Exibir confirmacao de sucesso
-      if (mensagemErro) mensagemErro.style.display = 'none';
-      if (formDiagnostico) formDiagnostico.style.display = 'none';
-      if (mensagemSucesso) mensagemSucesso.style.display = 'block';
-      formDiagnostico.reset();
-    }
 
-    // Submeter o formulario (envio nativo — funciona em file:// e http://)
-    formDiagnostico.submit();
+      if (linkCopia) linkCopia.href = montarLinkEmail(dados);
+      form.reset();
+      form.style.display = 'none';
+      caixaSucesso.style.display = 'block';
+      caixaSucesso.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  };
+
+  // Janela "Fale Conosco": nome obrigatório e pelo menos um meio de contato
+  prepararFormulario({
+    form: formDiagnostico,
+    caixaErro: mensagemErro,
+    caixaSucesso: mensagemSucesso,
+    linkCopia: document.getElementById('diagnostico-link-email-contingencia'),
+    validar: (dados) => {
+      if (!dados.Nome) return { campo: campoNome, texto: 'Por favor, informe seu nome completo.' };
+      if (!dados.Email && !dados.Telefone_WhatsApp) return { campo: campoEmail, texto: 'Por favor, preencha o e-mail ou o telefone.' };
+      if (dados.Email && !emailValido(dados.Email)) return { campo: campoEmail, texto: 'O e-mail parece incorreto. Confira e tente de novo.' };
+      if (dados.Telefone_WhatsApp && !telefoneValido(dados.Telefone_WhatsApp)) return { campo: campoTelefone, texto: 'O telefone parece incorreto. Digite o DDD e o número.' };
+      return null;
+    }
+  });
+
+  // Página Contato: nome e e-mail obrigatórios; telefone opcional
+  const contatoNome = document.getElementById('contato-nome');
+  const contatoEmail = document.getElementById('contato-email');
+  const contatoTelefone = document.getElementById('contato-telefone');
+
+  prepararFormulario({
+    form: document.getElementById('form-contato'),
+    caixaErro: document.getElementById('contato-erro'),
+    caixaSucesso: document.getElementById('contato-sucesso'),
+    validar: (dados) => {
+      if (!dados.Nome) return { campo: contatoNome, texto: 'Por favor, informe seu nome completo.' };
+      if (!dados.Email) return { campo: contatoEmail, texto: 'Por favor, informe seu e-mail.' };
+      if (!emailValido(dados.Email)) return { campo: contatoEmail, texto: 'O e-mail parece incorreto. Confira e tente de novo.' };
+      if (dados.Telefone_WhatsApp && !telefoneValido(dados.Telefone_WhatsApp)) return { campo: contatoTelefone, texto: 'O telefone parece incorreto. Digite o DDD e o número.' };
+      return null;
+    }
   });
 
   // Botao para fechar o modal apos mensagem de sucesso

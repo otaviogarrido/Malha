@@ -12,12 +12,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Folha de Estilos Modular -->
-  <link rel="stylesheet" href="css/main.css?v=28">
+  <link rel="stylesheet" href="css/main.css?v=40">
   <!-- Favicon Oficial da Malha -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=28">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=28">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=28">
   <link rel="shortcut icon" href="favicon.ico?v=28">
+  <!-- Prévia do link em redes sociais e WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Malha">
+  <meta property="og:url" content="https://malha.dev.br/servidores">
+  <meta property="og:title" content="Servidores Linux — Malha">
+  <meta property="og:description" content="Instalação, proteção, backup e monitoramento de servidores para empresas.">
+  <meta property="og:image" content="https://malha.dev.br/assets/og-malha.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -123,7 +134,7 @@
           <span class="banner-dell-tag">INFRAESTRUTURA CLOUD // ALTA DISPONIBILIDADE</span>
           <h1 class="banner-dell-titulo">Servidores seguros e prontos para escalar o seu negócio.</h1>
           <p class="banner-dell-subtitulo">
-            Cuidamos de toda a arquitetura e segurança do seu servidor. Hospedamos seus sistemas críticos com máxima performance, backups automáticos e proteção avançada. Sua empresa livre de quedas e vazamentos de dados, sem depender de 'tentativa e erro'.
+            Cuidamos de toda a arquitetura e segurança do seu servidor. Hospedamos seus sistemas críticos com máxima performance, backups automáticos e proteção avançada. Sua empresa mais protegida contra quedas e vazamentos de dados, sem depender de 'tentativa e erro'.
           </p>
           <div class="banner-dell-acoes">
             <a href="#detalhes-servidores" class="btn btn-primary">Ver Arquitetura e Terminal ↓</a>
@@ -140,8 +151,8 @@
       <div class="container">
         <div class="secao-topo">
           <span class="secao-tag secao-tag-solar">INFRAESTRUTURA GERENCIADA</span>
-          <h2>Seu sistema no ar, seguro e com zero perda de dados.</h2>
-          <p>Nossa equipe cuida de toda a configuração, segurança e monitoramento do seu servidor. Da instalação à proteção contra invasões e backups automáticos, garantimos que sua infraestrutura esteja sempre no ar, sem que você precise se preocupar com comandos técnicos.</p>
+          <h2>Seu sistema no ar, seguro e com backup automático.</h2>
+          <p>Nossa equipe cuida de toda a configuração, segurança e monitoramento do seu servidor. Da instalação à proteção contra invasões e backups automáticos, trabalhamos para manter sua infraestrutura no ar, sem que você precise se preocupar com comandos técnicos.</p>
         </div>
 
         <div class="split-grid">
@@ -150,7 +161,7 @@
             <li>Provisionamento de containers Docker e Docker Compose isolados por rede interna</li>
             <li>Banco de dados de alta performance com backups automáticos e seguros (PostgreSQL).</li>
             <li>Dimensionamento de hardware (processadores e memórias de alta performance) para não travar.</li>
-            <li>Migração de sistemas em produção com janela de rollback pré-definida e zero perda de dados</li>
+            <li>Migração de sistemas em produção com janela de rollback pré-definida e cuidado para preservar os dados</li>
             <li>Monitoramento em tempo real e alertas imediatos desde o primeiro dia de operação</li>
           </ul>
 
@@ -188,7 +199,7 @@
             <div style="font-size:1.5rem; margin-bottom:10px;">💾</div>
             <h4 style="font-size:1.1rem; font-weight:700; margin-bottom:8px;">Backup Contínuo & Recuperação Rápida</h4>
             <p style="font-size:0.9rem; color:var(--cor-texto-secundario); line-height:1.6;">
-              Sua empresa nunca perde dados. Fazemos cópias de segurança automáticas e temos a capacidade de restaurar o sistema para qualquer minuto exato do dia em que ocorreu um problema, sem perda de informações.
+              Fazemos cópias de segurança automáticas e podemos restaurar o sistema para um momento próximo ao do problema, reduzindo ao máximo a perda de informações.
             </p>
           </div>
         </div>
@@ -281,6 +292,7 @@
             <li><a href="galeria.html" style="color: #cbd5e1;">Galeria 3D</a></li>
             <li><a href="planos.html" style="color: #cbd5e1;">Planos e Preços</a></li>
             <li><a href="contato.html" style="color: #cbd5e1;">Contato & Diagnóstico</a></li>
+            <li><a href="privacidade.html" style="color: #cbd5e1;">Política de Privacidade</a></li>
           </ul>
         </div>
       </div>
@@ -314,7 +326,7 @@
 
       <div class="form-mensagem-erro" id="diagnostico-erro" role="alert"></div>
 
-      <form id="form-diagnostico" action="https://formsubmit.co/contato@malha.dev.br" method="POST" target="iframe-envio-silencioso" novalidate>
+      <form id="form-diagnostico" action="https://formsubmit.co/contato@malha.dev.br" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Novo Agendamento de Diagnostico Tecnico - Malha">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -352,14 +364,15 @@
           Confirmar Agendamento de Diagnóstico
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
+<p class="form-aviso-privacidade">Usamos seus dados apenas para responder ao seu contato. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
       </form>
 
-      <iframe name="iframe-envio-silencioso" id="iframe-envio-silencioso" style="display:none; width:0; height:0; border:none;"></iframe>
+      
 
       <div class="form-mensagem-sucesso" id="diagnostico-sucesso">
         <div style="font-size: 2.5rem; margin-bottom: 8px; color: var(--cor-destaque-verde);">✓</div>
         <h4>Diagnóstico Solicitado com Sucesso!</h4>
-        <p>Recebemos suas informações. Os dados foram salvos no registro e enviados para nossa equipe técnica em <strong>contato@malha.dev.br</strong>.</p>
+        <p>Recebemos suas informações e vamos entrar em contato em breve.</p>
         <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
           <a href="#" id="diagnostico-link-email-contingencia" class="btn btn-secondary" style="font-size: 0.88rem;">
             ✉️ Enviar cópia pelo meu aplicativo de E-mail
@@ -373,6 +386,6 @@
   </div>
 
   <!-- Scripts Interativos -->
-  <script src="js/main.js?v=28"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>
